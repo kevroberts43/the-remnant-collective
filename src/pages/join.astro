@@ -1,0 +1,38 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageHero from '../components/PageHero.astro';
+import { links } from '../data/site';
+const paths = [
+  { n: '01', t: 'Join online', d: `Free on Skool. Courses, Bible studies and a private circle of ${links.skoolMembers}+ women. Most women start here.`, cta: 'Join free on Skool', href: links.skool, ext: true, primary: true },
+  { n: '02', t: 'Come to a gathering', d: 'Sit at the table at Sip & Selah, or join a Called to Build series. Most events are free.', cta: 'See gatherings', href: '/gatherings' },
+  { n: '03', t: 'Find a Housefire', d: "Small gatherings in sisters' homes, from Bible study to game night. Get on the list for one near you.", cta: 'Join the guest list', href: '/gatherings/housefires#join' },
+  { n: '04', t: 'Host a Housefire', d: "Open your home and we'll equip you with a guide, ideas and prayer cover.", cta: 'Become a host', href: '/host' },
+];
+---
+<Layout title="Join the Collective" description="Four ways to join The Remnant Collective — online, at a gathering, at a Housefire, or as a host.">
+  <PageHero eyebrow="Join the Collective">
+    <h1 class="h-display h-xl">There's a seat<br /><span class="script glow">with your name on it.</span></h1>
+    <p class="lead">Pick the door that fits your season. You can always walk through another one later.</p>
+  </PageHero>
+  <section class="section">
+    <div class="wrap grid-2">
+      {paths.map((p) => (
+        <a class={`card path reveal ${p.primary ? 'primary' : ''}`} href={p.href} {...(p.ext ? { target: '_blank', rel: 'noopener' } : {})}>
+          <span class="n">{p.n}</span>
+          <h2 class="h-display h-md">{p.t}</h2>
+          <p>{p.d}</p>
+          <span class={`btn ${p.primary ? 'btn-rose' : 'btn-ink'}`}>{p.cta} <span class="arrow" aria-hidden="true">→</span></span>
+        </a>
+      ))}
+    </div>
+  </section>
+</Layout>
+<style>
+  .path { display: flex; flex-direction: column; gap: 12px; padding: clamp(26px, 3vw, 38px); transition: transform .25s, box-shadow .25s; }
+  .path:hover { transform: translateY(-4px); box-shadow: 0 30px 50px -30px #6a2a4766; }
+  .path .n { font-family: var(--display); color: var(--rose); font-size: 20px; }
+  .path p { color: var(--muted); flex: 1; }
+  .path .btn { align-self: start; margin-top: 8px; }
+  .path.primary { background: var(--ink); color: #fff; border-color: var(--ink); }
+  .path.primary p { color: var(--muted-d); }
+</style>

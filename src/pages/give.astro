@@ -1,0 +1,45 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageHero from '../components/PageHero.astro';
+import DonateWidget from '../components/DonateWidget.astro';
+import { giving, site } from '../data/site';
+const faqs = [
+  ['Is my gift tax-deductible?', site.legal + ' You will receive a receipt by email for your records.'],
+  ['Can I change or cancel a monthly gift?', `Anytime. Your ${giving.provider} receipt includes a link to manage your gift, or you can email ${site.email} and we'll take care of it.`],
+  ['Where does my gift go?', 'Gifts cover venues, coffee and supplies for gatherings, Housefire host kits, scholarships for Called to Build, and the tools that keep our online community running.'],
+  ['Can my business sponsor an event instead?', 'Yes, and we would love that. See our vendor, sponsor and in-kind partnership options.'],
+];
+---
+<Layout title="Give" description="Support The Remnant Collective, a nonprofit ministry gathering Christian women to heal, lead and build.">
+  <PageHero eyebrow="Give · Sow into the Collective">
+    <h1 class="h-display h-xl">Keep the<br /><span class="script glow">table set.</span></h1>
+    <p class="lead">Every gathering, every Housefire and every woman who finds her people here is made possible by givers. Thank you for making room for one more.</p>
+  </PageHero>
+
+  <section class="section">
+    <div class="wrap split top">
+      <div class="reveal">
+        <span class="eyebrow">What your gift does</span>
+        <h2 class="h-display">No woman kept<br />from the <span class="script">room.</span></h2>
+        <p class="lead" style="margin-top:20px">We keep gatherings free or low-cost on purpose. Monthly givers are the steady foundation that lets us plan, say yes and keep the door open.</p>
+        <div class="impact">{giving.impact.map((i) => <div><b>${i.amount}</b><span>{i.text}</span></div>)}</div>
+      </div>
+      <div class="reveal" id="give"><DonateWidget /></div>
+    </div>
+  </section>
+
+  <section class="section cream">
+    <div class="wrap grid-3">
+      <div class="card reveal"><span class="eyebrow">Monthly</span><h3 class="h-display h-sm">Become a Table Keeper</h3><p class="muted" style="margin-top:10px">Monthly givers keep the lights on and the coffee hot all year long.</p></div>
+      <a class="card reveal" href="/partner"><span class="eyebrow">Business</span><h3 class="h-display h-sm">Sponsor a gathering</h3><p class="muted" style="margin-top:10px">Vendor tables, event sponsorships and annual Legacy partnerships. <span class="link">See options →</span></p></a>
+      <a class="card reveal" href="/contact?topic=give"><span class="eyebrow">In-kind</span><h3 class="h-display h-sm">Give a gift or service</h3><p class="muted" style="margin-top:10px">Baked goods, gift baskets, headshots, catering and more. <span class="link">Get in touch →</span></p></a>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap narrow">
+      <h2 class="h-display" style="margin-bottom:30px">Giving <span class="script">questions</span></h2>
+      <div class="faq">{faqs.map(([q, a]) => <details><summary>{q}</summary><p>{a}</p></details>)}</div>
+    </div>
+  </section>
+</Layout>

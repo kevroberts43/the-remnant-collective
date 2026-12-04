@@ -1,0 +1,61 @@
+---
+import { links } from '../data/site';
+const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+const nav = [
+  { href: '/about', label: 'About' },
+  { href: '/gatherings', label: 'Gatherings', sub: 'Sip & Selah · Housefires · Called to Build' },
+  { href: '/community', label: 'Community', sub: `Free on Skool · ${links.skoolMembers}+ women` },
+  { href: '/stories', label: 'Stories' },
+  { href: '/host', label: 'Host a Housefire' },
+];
+const isCurrent = (href: string) => path === href || path.startsWith(href + '/');
+const { announce = true } = Astro.props;
+---
+{announce && (
+  <div class="announce"><b>Housefires are coming.</b> Open your home, gather your sisters — <a href="/host">learn about hosting</a></div>
+)}
+<header class="site-header">
+  <div class="wrap nav">
+    <a class="brand" href="/" aria-label="The Remnant Collective — home"><span class="r">THE REMNANT</span><span class="c">Collective</span></a>
+    <nav class="nav-links" aria-label="Main">
+      {nav.map((n) => <a href={n.href} aria-current={isCurrent(n.href) ? 'page' : undefined}>{n.label}</a>)}
+    </nav>
+    <div class="nav-cta">
+      <a class="give-pill" href="/give">Give</a>
+      <a class="btn btn-rose" href="/join">Join the Collective</a>
+      <button class="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mmenu" data-menu-open><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+<div class="mmenu" id="mmenu" role="dialog" aria-modal="true" aria-label="Menu">
+  <div class="mmenu-top">
+    <a class="brand" href="/"><span class="r">THE REMNANT</span><span class="c">Collective</span></a>
+    <button class="mmenu-close" type="button" aria-label="Close menu" data-menu-close>✕</button>
+  </div>
+  <nav aria-label="Mobile">
+    <a href="/">Home</a>
+    {nav.map((n) => <a href={n.href}>{n.label}{n.sub && <small>{n.sub}</small>}</a>)}
+    <a href="/partner">Partner with us<small>Vendors & sponsors</small></a>
+  </nav>
+  <div class="mmenu-btns">
+    <a class="btn btn-rose" href="/join">Join the Collective</a>
+    <a class="btn btn-ghost" href="/give">Give</a>
+  </div>
+  <p class="mmenu-foot">Questions? <a href="/contact" style="text-decoration:underline">Get in touch</a></p>
+</div>
+<script>
+  const menu = document.getElementById('mmenu')!;
+  const opener = document.querySelector<HTMLButtonElement>('[data-menu-open]')!;
+  const closer = document.querySelector<HTMLButtonElement>('[data-menu-close]')!;
+  const setOpen = (open: boolean) => {
+    menu.classList.toggle('open', open);
+    opener.setAttribute('aria-expanded', String(open));
+    document.documentElement.style.overflow = open ? 'hidden' : '';
+    (open ? closer : opener).focus();
+  };
+  opener.addEventListener('click', () => setOpen(true));
+  closer.addEventListener('click', () => setOpen(false));
+  menu.addEventListener('click', (e) => { if ((e.target as HTMLElement).closest('a')) setOpen(false); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && menu.classList.contains('open')) setOpen(false); });
+  matchMedia('(min-width: 1081px)').addEventListener('change', (e) => { if (e.matches) setOpen(false); });
+</script>

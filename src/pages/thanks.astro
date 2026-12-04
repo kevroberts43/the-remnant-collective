@@ -1,0 +1,14 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { links } from '../data/site';
+---
+<Layout title="Thank you" announce={false}>
+  <section class="section dark cta-band" style="min-height:60vh;display:grid;place-items:center">
+    <div class="wrap narrow">
+      <span class="script glow" style="font-size:clamp(40px,5vw,56px)">Received with joy.</span>
+      <h1 class="h-display h-lg" style="margin-top:8px">Thank you, sister.</h1>
+      <p class="lead">We got your note, and a real person will be in touch soon. While you wait, come say hi in the community.</p>
+      <div class="btn-row"><a class="btn btn-rose" href={links.skool} target="_blank" rel="noopener">Join free on Skool</a><a class="btn btn-ghost" href="/">Back home</a></div>
+    </div>
+  </section>
+</Layout>

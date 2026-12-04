@@ -1,0 +1,61 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import PageHero from '../../components/PageHero.astro';
+import Photo from '../../components/Photo.astro';
+import EventList from '../../components/EventList.astro';
+import { links } from '../../data/site';
+---
+<Layout title="Sip & Selah" description="Sip & Selah is a Christian women's gathering of faith, connection and growth — worship, coffee and networking for women in marketplace ministry.">
+  <PageHero eyebrow="A Christian women's gathering" logo="/logos/sip-and-selah.jpg" logoAlt="Sip & Selah — A Christian women's gathering of faith, connection, and growth" crumbs={[{ href: '/gatherings', label: 'Gatherings' }]}>
+    <h1 class="h-display h-xl">Sip &amp; <span class="script glow">Selah</span></h1>
+    <p class="lead">A morning of worship, connection and reflection for Christian women, especially those doing ministry in the marketplace.</p>
+    <div class="btn-row"><a class="btn btn-rose" href="#dates">Reserve a seat</a><a class="btn btn-ghost" href="/partner">Become a vendor</a></div>
+  </PageHero>
+
+  <section class="section">
+    <div class="wrap split">
+      <div class="reveal">
+        <span class="eyebrow">What “selah” means</span>
+        <h2 class="h-display">Pause. Breathe.<br /><span class="script">Remember who you are.</span></h2>
+        <div class="prose" style="margin-top:22px">
+          <p><em>Selah</em> shows up throughout the Psalms. It's a call to stop and let what was just said sink in. Sip &amp; Selah is that pause, set in the middle of a busy calendar.</p>
+          <p>It's for the woman who knows her business is ministry, her classroom is a mission field and her boardroom is holy ground. Come and meet other women who carry Jesus into the marketplace, and leave with new friends, fresh vision and a full cup.</p>
+        </div>
+      </div>
+      <div class="ss-photos reveal">
+        <Photo name="sipSelah1" label="Worship at Sip & Selah" class="a" />
+        <Photo name="sipSelah2" label="Networking" class="b" warm />
+      </div>
+    </div>
+  </section>
+
+  <section class="section dark">
+    <div class="wrap">
+      <div class="sechead"><h2 class="h-display">What the morning <span class="script glow">holds</span></h2><p>Every Sip &amp; Selah is a little different, but these are always on the table.</p></div>
+      <div class="grid-3">
+        <div class="card reveal"><span class="eyebrow">01 · Sip</span><h3 class="h-display h-sm">Coffee &amp; pastries</h3><p class="muted" style="color:var(--muted-d);margin-top:10px">Come early, grab a cup and meet the woman next to you. Some of our best connections start in the coffee line.</p></div>
+        <div class="card reveal"><span class="eyebrow">02 · Worship</span><h3 class="h-display h-sm">Worship &amp; the Word</h3><p class="muted" style="color:var(--muted-d);margin-top:10px">Before any networking, we turn our attention to Him. We sing, pray and hear a word for the season you're in.</p></div>
+        <div class="card reveal"><span class="eyebrow">03 · Selah</span><h3 class="h-display h-sm">A mini workshop</h3><p class="muted" style="color:var(--muted-d);margin-top:10px">A practical session on calling, leadership or building, and time to reflect on it before you leave.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section cream" id="dates">
+    <div class="wrap">
+      <div class="sechead"><h2 class="h-display">Upcoming <span class="script">mornings</span></h2><p>Sip &amp; Selah is a free event. Seats are limited, so reserve yours on Eventbrite.</p></div>
+      <EventList series="Sip & Selah" />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap split">
+      <div><span class="eyebrow">For businesses</span><h2 class="h-display">Put your brand<br />in the <span class="script">room.</span></h2></div>
+      <div><p class="lead">Vendor tables, sponsorships and in-kind partnerships help keep Sip &amp; Selah free, and they put your business in front of women who want to support Kingdom-minded work.</p><div class="btn-row" style="margin-top:26px"><a class="btn btn-ink" href="/partner">Vendor &amp; sponsor options</a><a class="btn btn-ghost" href={links.skool} target="_blank" rel="noopener">Join online in the meantime</a></div></div>
+    </div>
+  </section>
+</Layout>
+<style>
+  .ss-photos { position: relative; aspect-ratio: 1; }
+  .ss-photos :global(.a) { position: absolute; inset: 0 22% 18% 0; }
+  .ss-photos :global(.b) { position: absolute; width: 48%; aspect-ratio: 4/5; right: 0; bottom: 0; border: 8px solid var(--paper); border-radius: 8px; }
+</style>

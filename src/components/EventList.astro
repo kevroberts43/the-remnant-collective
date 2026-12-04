@@ -1,0 +1,27 @@
+---
+import { upcoming, type EventItem } from '../data/site';
+interface Props { series?: EventItem['series']; limit?: number }
+const { series, limit } = Astro.props;
+const list = upcoming(undefined, series).slice(0, limit ?? 99);
+const fmt = (d: string) => {
+  const dt = new Date(d + 'T12:00:00');
+  return { m: dt.toLocaleString('en-US', { month: 'short' }), d: String(dt.getDate()).padStart(2, '0') };
+};
+const ext = (h: string) => h.startsWith('http');
+---
+{list.length ? (
+  <ul class="events">
+    {list.map((e) => {
+      const d = e.date ? fmt(e.date) : null;
+      return (
+        <li class="ev">
+          <div class="date" aria-hidden="true">{d ? <><small>{d.m}</small><span>{d.d}</span></> : <><small>Weekly</small><span>{(e.recurring ?? '').slice(0, 3)}</span></>}</div>
+          <div><span class="tag">{e.series}</span><h3>{e.title}</h3><p>{e.time} · {e.place}</p></div>
+          <a class="btn btn-ink" href={e.cta.href} {...(ext(e.cta.href) ? { target: '_blank', rel: 'noopener' } : {})}>{e.cta.label}<span class="sr-only">: {e.title}</span></a>
+        </li>
+      );
+    })}
+  </ul>
+) : (
+  <div class="empty-state">New dates are being prayed over. <a class="link" href="#newsletter-cta">Get them first →</a></div>
+)}

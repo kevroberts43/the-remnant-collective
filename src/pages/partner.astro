@@ -1,0 +1,80 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageHero from '../components/PageHero.astro';
+const tiers = [
+  { name: 'Impact Vendor', price: '$79', per: 'per event', note: 'Best for small or early-stage businesses.',
+    items: ['Standard vendor table', 'Logo on digital program or group sponsor graphic', '1 social media story feature', 'Promo item in gift bags (if applicable)'] },
+  { name: 'Marketplace Partner', price: '$149', per: 'per event', note: 'For businesses ready to be positioned as aligned leaders.', featured: true,
+    items: ['Premium table placement', '3 social / website features', 'Verbal recognition during the event', 'Logo on promotional materials & welcome presentation', 'Promo item in gift bags (if applicable)', 'Follow-up email inclusion with clickable links', 'Stage spotlight moment (2–3 minutes)'] },
+  { name: 'Legacy Sponsor', price: '$1,199', per: 'per year · all Collective events', note: 'For brands wanting platform access and strong association.',
+    items: ['Prime placement', 'Featured logo on main graphics', 'Dedicated social post', 'Year-long website feature as a Legacy Sponsor', 'Stage spotlight moment (2–3 minutes)', 'Email feature with clickable links', 'Branded materials in welcome bags', 'One collaborative reel or interview per year'] },
+];
+const inkind = [
+  { name: 'Community Contributor', value: 'Under $150', ex: 'Baked goods, gift cards, small product bundles, raffle items, swag samples', perks: 'Logo on sponsor slide · story mention · verbal thank-you · tag in recap' },
+  { name: 'Collective Partner', value: '$150–$300', ex: 'A catering portion, branded gift baskets, a coaching session or photoshoot giveaway', perks: 'Social feature post · logo on promo materials · verbal recognition · recap email · cards at the welcome table' },
+  { name: 'Featured Experience Sponsor', value: '$300+', ex: 'Free headshots, a branding shoot raffle, a caterer covering most of the food', perks: 'Dedicated post · stage intro · prominent logo · recap email link · lead capture' },
+];
+---
+<Layout title="Partner with us" description="Vendor, sponsor and in-kind partnership opportunities with The Remnant Collective.">
+  <PageHero eyebrow="Vendors · Sponsors · In-kind partners">
+    <h1 class="h-display h-xl">Align your brand<br /><span class="script glow">with the mission.</span></h1>
+    <p class="lead">Partner with The Remnant Collective to serve women directly, get your brand in front of a faith-filled community, and help keep our gatherings free.</p>
+    <div class="btn-row"><a class="btn btn-rose" href="#apply">Apply to partner</a></div>
+  </PageHero>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="sechead"><h2 class="h-display">Vendor &amp; sponsor <span class="script">tiers</span></h2><p>Every tier includes the chance to impact women directly and to be prayed for by name.</p></div>
+      <div class="grid-3">
+        {tiers.map((t) => (
+          <div class={`card tier reveal ${t.featured ? 'featured' : ''}`}>
+            <span class="eyebrow">{t.featured ? 'Most chosen' : 'Tier'}</span>
+            <h3 class="h-display h-sm">{t.name}</h3>
+            <div class="price">{t.price}</div><div class="per">{t.per}</div>
+            <p style="margin-top:12px;font-size:15px" class={t.featured ? '' : 'muted'}>{t.note}</p>
+            <ul>{t.items.map((i) => <li>{i}</li>)}</ul>
+            <a class={`btn ${t.featured ? 'btn-rose' : 'btn-ink'}`} href={`#apply`} data-tier={t.name}>Choose {t.name}</a>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section cream">
+    <div class="wrap">
+      <div class="sechead"><h2 class="h-display">In-kind <span class="script">partnerships</span></h2><p>Donating food, products, services or giveaways? We'll celebrate you for it.</p></div>
+      <div class="grid-3">
+        {inkind.map((k) => <div class="card reveal"><span class="eyebrow">{k.value} value</span><h3 class="h-display h-sm">{k.name}</h3><p class="muted" style="margin:12px 0"><b style="color:var(--ink)">For example:</b> {k.ex}</p><p style="font-size:14px">{k.perks}</p></div>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="apply">
+    <div class="wrap split top">
+      <div><h2 class="h-display">Partner <span class="script">application</span></h2><p class="lead" style="margin-top:18px">Tell us a little about your business. We'll follow up with available events, logistics and next steps.</p></div>
+      <form class="form card" name="partner" method="POST" action="/thanks" data-netlify="true" netlify-honeypot="bot-field">
+        <input type="hidden" name="form-name" value="partner" />
+        <p hidden><label>Leave blank <input name="bot-field" /></label></p>
+        <div class="row2">
+          <div class="field"><label for="p-name">Your name</label><input id="p-name" name="name" required autocomplete="name" /></div>
+          <div class="field"><label for="p-biz">Business name</label><input id="p-biz" name="business" required autocomplete="organization" /></div>
+        </div>
+        <div class="row2">
+          <div class="field"><label for="p-email">Email</label><input id="p-email" type="email" name="email" required autocomplete="email" /></div>
+          <div class="field"><label for="p-web">Website or Instagram</label><input id="p-web" name="website" /></div>
+        </div>
+        <div class="field"><label for="p-tier">Interested in</label>
+          <select id="p-tier" name="tier">{tiers.map((t) => <option>{t.name} ({t.price})</option>)}{inkind.map((k) => <option>{k.name} (in-kind)</option>)}<option>Not sure yet</option></select></div>
+        <div class="field"><label for="p-note">What do you offer?</label><textarea id="p-note" name="offer" required></textarea></div>
+        <button class="btn btn-rose" type="submit">Submit application</button>
+      </form>
+    </div>
+  </section>
+</Layout>
+<script>
+  document.querySelectorAll<HTMLAnchorElement>('[data-tier]').forEach((a) => a.addEventListener('click', () => {
+    const sel = document.getElementById('p-tier') as HTMLSelectElement;
+    const opt = [...sel.options].find((o) => o.text.startsWith(a.dataset.tier!));
+    if (opt) sel.value = opt.value;
+  }));
+</script>

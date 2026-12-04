@@ -1,0 +1,93 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import PageHero from '../../components/PageHero.astro';
+import Photo from '../../components/Photo.astro';
+import EventList from '../../components/EventList.astro';
+const kinds = [
+  ['Bible study', 'Open the Word around the coffee table.'],
+  ['Prayer night', 'Bring your requests. Leave lighter.'],
+  ['Paint night', 'Canvas, worship music and a little mess.'],
+  ['Pajama party', 'Comfy clothes and honest conversation.'],
+  ['Holiday celebration', 'Do the seasons together, not alone.'],
+  ['Game night', 'Laughing is holy, too.'],
+];
+---
+<Layout title="Housefires" description="Housefires are intimate, in-home gatherings hosted by women of The Remnant Collective — Bible studies, prayer nights, paint nights, game nights and more.">
+  <PageHero eyebrow="Coming soon · Just birthed" logo="/logos/housefires.jpg" logoAlt="The Remnant Collective presents Housefires" crumbs={[{ href: '/gatherings', label: 'Gatherings' }]}>
+    <h1 class="h-display h-xl">Faith around<br /><span class="script glow">the kitchen table.</span></h1>
+    <p class="lead">The Remnant Collective is bringing sisterhood, fellowship and faith into our homes. Housefires are small, in-home gatherings hosted by women of the Collective who are passionate about Jesus and about building real Christian community.</p>
+    <div class="btn-row"><a class="btn btn-rose" href="/host">Host a Housefire <span class="arrow" aria-hidden="true">→</span></a><a class="btn btn-ghost" href="#join">Find one near me</a></div>
+  </PageHero>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="sechead"><h2 class="h-display">Every kind of <span class="script">gathering</span></h2><p>From Bible studies to pajama parties, we're making room for women to connect, grow in faith and do life together.</p></div>
+      <div class="grid-3 kinds">
+        {kinds.map(([t, d], i) => <div class="kind reveal"><span class="num">0{i + 1}</span><h3 class="h-display h-sm">{t}</h3><p>{d}</p></div>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section rose-bg">
+    <div class="wrap split">
+      <div class="reveal">
+        <span class="script" style="font-size:44px;color:var(--ink)">Because we weren't created to walk this journey alone.</span>
+        <p class="lead" style="margin-top:20px">Big events are wonderful. But real friendship forms in small rooms: on somebody's couch, over a second cup of coffee, when the prayer runs long because nobody wants to leave.</p>
+      </div>
+      <Photo name="housefire1" label="A living-room Housefire" class="reveal" style="aspect-ratio:4/3" warm />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap grid-2">
+      <div class="card reveal">
+        <span class="eyebrow">If you want to attend</span>
+        <h2 class="h-display h-md">Find your fire</h2>
+        <ol class="numbered" style="margin-top:14px">
+          <li><div><b>Tell us where you are</b><span>Join the list below, and we'll match you with Housefires near you.</span></div></li>
+          <li><div><b>Get an invite</b><span>Hosts keep gatherings small, so invites go out personally.</span></div></li>
+          <li><div><b>Just come</b><span>Bring a friend if you like. Nobody is expected to know anyone yet.</span></div></li>
+        </ol>
+      </div>
+      <div class="card reveal" style="background:var(--ink);color:#fff;border-color:var(--ink)">
+        <span class="eyebrow" style="color:var(--blush)">If you want to host</span>
+        <h2 class="h-display h-md">Open your door</h2>
+        <ol class="numbered dark-list" style="margin-top:14px">
+          <li><div><b>Raise your hand</b><span>Fill out the short host form. It takes about two minutes.</span></div></li>
+          <li><div><b>We connect &amp; pray</b><span>Stephanie or a team member will reach out to plan with you.</span></div></li>
+          <li><div><b>We equip you</b><span>You'll get a host guide, ideas, promotion and prayer cover.</span></div></li>
+        </ol>
+        <a class="btn btn-rose" href="/host" style="margin-top:24px">Become a host <span class="arrow" aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section cream" id="join">
+    <div class="wrap split top">
+      <div><h2 class="h-display">Get on the <span class="script">guest list</span></h2><p class="lead" style="margin-top:18px">We'll let you know when Housefires open in your area. Stay tuned. We can't wait to see what God does through this.</p>
+        <div style="margin-top:30px"><EventList series="Housefire" /></div></div>
+      <form class="form card" name="housefire-guest" method="POST" action="/thanks" data-netlify="true" netlify-honeypot="bot-field">
+        <input type="hidden" name="form-name" value="housefire-guest" />
+        <p hidden><label>Leave blank <input name="bot-field" /></label></p>
+        <div class="row2">
+          <div class="field"><label for="g-name">Name</label><input id="g-name" name="name" required autocomplete="name" /></div>
+          <div class="field"><label for="g-email">Email</label><input id="g-email" type="email" name="email" required autocomplete="email" /></div>
+        </div>
+        <div class="field"><label for="g-city">City / area</label><input id="g-city" name="city" required autocomplete="address-level2" /></div>
+        <fieldset class="checks"><legend>I'd love…</legend>
+          {kinds.map(([t]) => <label><input type="checkbox" name="interests" value={t} />{t}</label>)}
+        </fieldset>
+        <button class="btn btn-rose" type="submit">Add me to the list</button>
+      </form>
+    </div>
+  </section>
+</Layout>
+<style>
+  .kind { border-top: 2px solid var(--ink); padding-top: 18px; }
+  .kind .num { font-family: var(--display); color: var(--rose); font-size: 18px; }
+  .kind h3 { margin: 6px 0 6px; }
+  .kind p { color: var(--muted); }
+  .kinds { row-gap: 40px; }
+  .dark-list :global(li) { border-color: #ffffff18 !important; }
+  .dark-list span { color: var(--muted-d) !important; }
+</style>

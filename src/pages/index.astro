@@ -1,0 +1,191 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Photo from '../components/Photo.astro';
+import Doors from '../components/Doors.astro';
+import EventList from '../components/EventList.astro';
+import DonateWidget from '../components/DonateWidget.astro';
+import { links, giving } from '../data/site';
+---
+<Layout>
+  <!-- HERO -->
+  <section class="dark hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">A sisterhood of Christian women</span>
+        <h1 class="h-display hero-h">We weren't<br />made to<br />walk alone. <span class="script glow">Come build with us.</span></h1>
+        <p class="lead">The Remnant Collective gathers women who love Jesus to heal, to lead, and to build what God has called them to build. We meet in coffee shops, in living rooms and online.</p>
+        <div class="btn-row stack">
+          <a class="btn btn-rose" href={links.skool} target="_blank" rel="noopener">Join free on Skool <span class="arrow" aria-hidden="true">→</span></a>
+          <a class="btn btn-ghost" href="/gatherings">Find a gathering</a>
+        </div>
+        <p class="pillars" aria-label="Our pillars"><b>Faith.</b> Healing. <b>Leadership.</b> Abundance.</p>
+      </div>
+      <div class="collage" aria-hidden="false">
+        <Photo name="heroMain" label="Women in prayer" class="p1" eager />
+        <Photo name="heroSmall" label="Sip & Selah" class="p2" warm eager />
+        <div class="stamp"><div class="n">{links.skoolMembers}+</div><small>women already gathering in the Collective online</small></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="verse"><div class="wrap">
+    <q>“Even so then at this present time also there is a remnant according to the election of grace.”</q>
+    <cite>Romans 11:5</cite>
+  </div></div>
+
+  <!-- DOORS -->
+  <section class="section">
+    <div class="wrap">
+      <div class="sechead">
+        <h2 class="h-display">Find your <span class="script">place</span> at the table</h2>
+        <p>There are three ways in. Every one of them ends the same way: with sisters who know your name and pray for you by it.</p>
+      </div>
+      <Doors />
+    </div>
+  </section>
+
+  <!-- SKOOL -->
+  <section class="section dark">
+    <div class="wrap split">
+      <div class="reveal">
+        <span class="eyebrow">The online Collective · Free</span>
+        <h2 class="h-display h-lg">Lead healed.<br />Build aligned.<br /><span class="script glow">Occupy with purpose.</span></h2>
+        <p class="lead" style="margin:22px 0 30px">Courses, community and coaching in one quiet place, away from the noise of social media.</p>
+        <div class="journey" style="margin-bottom:30px">
+          <div><b>Healing</b><small>An identity rooted in who He says you are</small></div>
+          <div><b>Alignment</b><small>Discipleship, Bible study and leadership</small></div>
+          <div><b>Activation</b><small>Visibility, purpose and Kingdom building</small></div>
+        </div>
+        <a class="btn btn-rose" href={links.skool} target="_blank" rel="noopener">Join the community on Skool <span class="arrow" aria-hidden="true">→</span></a>
+      </div>
+      <div class="card reveal">
+        <span class="eyebrow" style="color:var(--muted-d)">What's inside</span>
+        <ol class="numbered">
+          <li><div><b>Identity &amp; healing</b><span>Teachings rooted in faith</span></div></li>
+          <li><div><b>Leadership &amp; discipleship</b><span>Grow as the leader you already are</span></div></li>
+          <li><div><b>Purpose &amp; visibility</b><span>Trainings for building and monetizing the mission</span></div></li>
+          <li><div><b>Bible studies</b><span>Live studies and spiritual growth resources</span></div></li>
+          <li><div><b>A private circle</b><span>Prayer, encouragement and real conversation</span></div></li>
+        </ol>
+        <div class="count">
+          <div class="faces" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+          <p><b>{links.skoolMembers}+ women</b> inside right now<br />Free to join · private group</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FRUIT -->
+  <section class="section">
+    <div class="wrap split fruit">
+      <Photo name="kimberly" label="Kimberly Rodriguez" class="reveal fruit-photo" />
+      <div class="reveal">
+        <span class="script" style="font-size:40px;line-height:1">The fruit of the Collective</span>
+        <h2 class="h-display" style="margin:8px 0 26px">She was called.<br />So she built.</h2>
+        <blockquote class="quote" style="border-left:3px solid var(--rose);padding-left:24px;margin-bottom:24px">“My heart behind RAID is to help people encounter Jesus, find healing, and see themselves through the truth of who they are in Him.”</blockquote>
+        <p class="muted" style="font-size:15px;margin-bottom:24px"><b style="color:var(--ink)">Kimberly Rodriguez</b> is a founding member of the Collective, a mom of four and the author of <i>Beauty for Ashes</i>. She is also the founder of RAID: Radically Alive in Deliverance.</p>
+        <div class="chips" style="margin-bottom:30px"><span>A ministry</span><span>A memoir</span><span>A companion workbook</span><span>A devotional collection</span></div>
+        <div class="btn-row">
+          <a class="btn btn-ink" href={links.raid} target="_blank" rel="noopener">Visit weareraid.org ↗</a>
+          <a class="btn btn-ghost" href="/stories">What are you called to build?</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CALENDAR -->
+  <section class="section cream" id="calendar">
+    <div class="wrap">
+      <div class="sechead">
+        <h2 class="h-display">On the <span class="script">calendar</span></h2>
+        <p>Bring a friend. That's how most of us got here.</p>
+      </div>
+      <EventList limit={4} />
+      <p style="margin-top:28px"><a class="link" href="/gatherings#calendar">See every gathering <span class="arrow" aria-hidden="true">→</span></a></p>
+    </div>
+  </section>
+
+  <!-- HOST -->
+  <section class="section rose-bg">
+    <div class="wrap split">
+      <div class="reveal">
+        <span class="eyebrow">Housefires · now inviting hosts</span>
+        <h2 class="h-display h-lg">Light a fire<br />in <span class="script">your</span> home.</h2>
+        <p class="lead" style="margin:22px 0 28px">Housefires are small gatherings in the homes of women in The Remnant Collective. You open your living room, and we'll help you with the rest.</p>
+        <div class="chips"><span>Bible study</span><span>Prayer night</span><span>Paint night</span><span>Pajama party</span><span>Holiday celebration</span><span>Game night</span></div>
+        <div class="btn-row" style="margin-top:34px">
+          <a class="btn btn-ink" href="/host">I want to host <span class="arrow" aria-hidden="true">→</span></a>
+          <a class="btn btn-ghost" href="/gatherings/housefires">How Housefires work</a>
+        </div>
+      </div>
+      <div class="invite reveal" aria-hidden="true">
+        <span class="eyebrow">You're invited</span>
+        <img src="/logos/housefires.jpg" alt="" loading="lazy" />
+        <div class="ih">Prayer &amp; Paint Night</div>
+        <div class="il"><span>When</span><span>Friday · 7 PM</span></div>
+        <div class="il"><span>Where</span><span>A sister's living room</span></div>
+        <div class="il"><span>Bring</span><span>A friend &amp; an open heart</span></div>
+        <div class="rsvp">RSVP · 4 seats left</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GIVE -->
+  <section class="section">
+    <div class="wrap split">
+      <div class="reveal">
+        <span class="eyebrow">Give</span>
+        <h2 class="h-display">Keep the <span class="script">table</span> set.</h2>
+        <p class="lead" style="margin-top:20px">The Remnant Collective is a nonprofit ministry. Your gift keeps our gatherings free or low-cost, so that no woman misses out because of a ticket price.</p>
+        <div class="impact">{giving.impact.map((i) => <div><b>${i.amount}</b><span>{i.text}</span></div>)}</div>
+      </div>
+      <div class="reveal"><DonateWidget /></div>
+    </div>
+  </section>
+
+  <!-- FOUNDER -->
+  <section class="section dark">
+    <div class="wrap founder">
+      <Photo name="stephanie" label="Stephanie Roberts" class="founder-photo reveal" />
+      <div class="reveal">
+        <span class="script" style="font-size:38px">Meet our founder</span>
+        <h2 class="h-display" style="margin-top:6px">Stephanie Roberts</h2>
+        <p class="lead" style="margin:18px 0 28px;max-width:640px">Stephanie is a wife, mother, speaker and coach, and the founder of The Remnant Leadership Ministries. She kept meeting women who were gifted, anointed and called to more, and who were trying to walk it out alone. The Collective is her answer to that.</p>
+        <div class="btn-row"><a class="btn btn-ghost" href="/about">Read our story</a><a class="link" href="/community">Learn with Stephanie on Skool <span class="arrow" aria-hidden="true">→</span></a></div>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .hero-grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: 56px; align-items: center; padding-top: clamp(44px, 6vw, 72px); padding-bottom: clamp(64px, 8vw, 100px); }
+  .hero-h { font-size: clamp(58px, 7.4vw, 100px); line-height: .92; margin-bottom: 6px; }
+  .hero-h .script { display: block; font-size: .72em; line-height: 1.2; margin-top: 10px; }
+  .hero .lead { margin: 18px 0 32px; }
+  .pillars { display: flex; flex-wrap: wrap; gap: 6px 22px; margin-top: 40px; font-family: var(--display); font-size: clamp(16px, 1.6vw, 20px); letter-spacing: .06em; color: #8f8389; }
+  .pillars b { color: #fff; font-weight: 400; }
+  .collage { position: relative; height: clamp(380px, 42vw, 540px); }
+  .collage :global(.p1) { position: absolute; inset: 0 70px 110px 0; }
+  .collage :global(.p2) { position: absolute; width: clamp(150px, 16vw, 220px); aspect-ratio: 5/6; right: 0; bottom: 40px; border: 8px solid var(--ink); border-radius: 8px; }
+  .collage .stamp { position: absolute; left: -24px; bottom: 16px; }
+  .count { display: flex; align-items: center; gap: 14px; margin-top: 26px; }
+  .faces { display: flex; }
+  .faces span { width: 38px; height: 38px; border-radius: 50%; border: 2px solid var(--ink-2); margin-left: -10px; background: linear-gradient(135deg, #7a3a57, #2b1620); }
+  .faces span:first-child { margin-left: 0; }
+  .count p { font-size: 14px; color: #cfc5ca; line-height: 1.35; }
+  .count b { color: #fff; }
+  .fruit { grid-template-columns: .85fr 1.15fr; }
+  .fruit :global(.fruit-photo) { aspect-ratio: 4/5; }
+  .founder { display: grid; grid-template-columns: auto 1fr; gap: 60px; align-items: center; }
+  .founder :global(.founder-photo) { width: 300px; height: 370px; border-radius: 200px 200px 8px 8px; }
+  @media (max-width: 820px) {
+    .hero-grid { grid-template-columns: 1fr; gap: 44px; }
+    .collage :global(.p1) { inset: 0 44px 80px 0; }
+    .collage .stamp { left: -4px; width: 200px; padding: 14px 16px; }
+    .collage .stamp .n { font-size: 34px; }
+    .fruit { grid-template-columns: 1fr; }
+    .fruit :global(.fruit-photo) { aspect-ratio: 4/3; }
+    .founder { grid-template-columns: 1fr; gap: 30px; }
+    .founder :global(.founder-photo) { width: 100%; height: 320px; }
+  }
+</style>

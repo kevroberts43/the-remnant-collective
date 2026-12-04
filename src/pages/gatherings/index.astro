@@ -1,0 +1,23 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import PageHero from '../../components/PageHero.astro';
+import Doors from '../../components/Doors.astro';
+import EventList from '../../components/EventList.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { links } from '../../data/site';
+---
+<Layout title="Gatherings" description="Sip & Selah, Housefires and Called to Build — in-person gatherings of The Remnant Collective.">
+  <PageHero eyebrow="Gatherings">
+    <h1 class="h-display h-xl">Gather. Grow.<br /><span class="script glow">Connect.</span></h1>
+    <p class="lead">Our gatherings are made to build community, stir up faith and put purpose to work. Pick the room that fits your season, or come to all three.</p>
+    <div class="btn-row"><a class="btn btn-rose" href="#calendar">See the calendar</a><a class="btn btn-ghost" href={links.eventbrite} target="_blank" rel="noopener">Our Eventbrite ↗</a></div>
+  </PageHero>
+  <section class="section"><div class="wrap"><Doors /></div></section>
+  <section class="section cream" id="calendar">
+    <div class="wrap">
+      <div class="sechead"><h2 class="h-display">The <span class="script">calendar</span></h2><p>Tickets and RSVPs open here first. Most gatherings are free or low-cost, thanks to our givers.</p></div>
+      <EventList />
+    </div>
+  </section>
+  <CtaBand title="Can't make it in person?" text="The online Collective is open every day of the week. Join free on Skool and meet the sisters you'll hug at the next gathering." />
+</Layout>

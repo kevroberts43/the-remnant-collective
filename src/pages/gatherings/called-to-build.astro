@@ -1,0 +1,73 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import PageHero from '../../components/PageHero.astro';
+import Photo from '../../components/Photo.astro';
+import EventList from '../../components/EventList.astro';
+import { links } from '../../data/site';
+// DRAFT COPY — confirm the series format, dates and pricing with Stephanie.
+const weeks = [
+  ['Hear it', 'Get clear on the assignment. What did God actually ask you to build, and why you?'],
+  ['Heal it', "Deal with what's in the way: fear, old wounds, comparison. You can't build from a broken foundation."],
+  ['Plan it', 'Turn vision into structure, with a name, a message, a plan and a first step you can take this week.'],
+  ['Launch it', 'Go public, with the support of women who will pray you through it and celebrate it with you.'],
+];
+---
+<Layout title="Called to Build" description="Called to Build is a summer series from The Remnant Collective for women ready to build the ministry, business or vision God placed in them.">
+  <PageHero eyebrow="Summer series" logo="/logos/called-to-build.jpg" logoAlt="Called to Build Summer Series" crumbs={[{ href: '/gatherings', label: 'Gatherings' }]}>
+    <h1 class="h-display h-xl">You were<br /><span class="script glow">called to build.</span></h1>
+    <p class="lead">This summer series is for the woman holding a God-sized idea, whether it's a ministry, a business, a book or a nonprofit, and who is ready to stop waiting and start building.</p>
+    <div class="btn-row"><a class="btn btn-rose" href="#notify">Get notified</a><a class="btn btn-ghost" href="/stories">See what's been built</a></div>
+  </PageHero>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="sechead"><h2 class="h-display">From vision <span class="script">to launch</span></h2><p>Each session builds on the last. Come with an idea and leave with a plan, a community and momentum.</p></div>
+      <div class="weeks">
+        {weeks.map(([t, d], i) => <div class="wk reveal"><span>Session {i + 1}</span><h3 class="h-display h-md">{t}</h3><p>{d}</p></div>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section dark">
+    <div class="wrap split">
+      <Photo name="calledToBuild1" label="Called to Build session" class="reveal" style="aspect-ratio:4/3" />
+      <div class="reveal">
+        <span class="eyebrow">Proof it works</span>
+        <h2 class="h-display">Kim heard it.<br /><span class="script glow">Then she built it.</span></h2>
+        <p class="lead" style="margin:20px 0 28px">Kimberly Rodriguez, one of our founding members, took the call on her life and built RAID, a ministry with a memoir, a workbook and a devotional collection that help people encounter Jesus and find healing.</p>
+        <a class="btn btn-rose" href="/stories">Read her story</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section cream" id="notify">
+    <div class="wrap split top">
+      <div>
+        <h2 class="h-display">Save me a <span class="script">seat</span></h2>
+        <p class="lead" style="margin-top:18px">Dates and details for this summer are coming. Join the list and you'll hear first, before anything goes public.</p>
+        <div style="margin-top:30px"><EventList series="Called to Build" /></div>
+      </div>
+      <form class="form card" name="called-to-build" method="POST" action="/thanks" data-netlify="true" netlify-honeypot="bot-field">
+        <input type="hidden" name="form-name" value="called-to-build" />
+        <p hidden><label>Leave blank <input name="bot-field" /></label></p>
+        <div class="row2">
+          <div class="field"><label for="c-name">Name</label><input id="c-name" name="name" required autocomplete="name" /></div>
+          <div class="field"><label for="c-email">Email</label><input id="c-email" type="email" name="email" required autocomplete="email" /></div>
+        </div>
+        <div class="field"><label for="c-build">What are you called to build?</label><textarea id="c-build" name="vision" placeholder="A ministry, a business, a book… tell us a little."></textarea></div>
+        <button class="btn btn-rose" type="submit">Notify me</button>
+        <p class="form-note">While you wait, the <a class="link" href={links.skool} target="_blank" rel="noopener">Skool community</a> has trainings on building and monetizing the mission.</p>
+      </form>
+    </div>
+  </section>
+</Layout>
+<style>
+  .weeks { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; border-top: 2px solid var(--ink); }
+  .wk { padding: 24px 24px 10px 0; }
+  .wk + .wk { padding-left: 24px; border-left: 1px solid var(--line); }
+  .wk span { font-size: 12px; letter-spacing: .2em; text-transform: uppercase; font-weight: 700; color: var(--gold); }
+  .wk h3 { margin: 8px 0 10px; }
+  .wk p { color: var(--muted); }
+  @media (max-width: 900px) { .weeks { grid-template-columns: 1fr 1fr; } .wk:nth-child(3) { padding-left: 0; border-left: 0; } }
+  @media (max-width: 560px) { .weeks { grid-template-columns: 1fr; } .wk + .wk { padding-left: 0; border-left: 0; border-top: 1px solid var(--line); } }
+</style>

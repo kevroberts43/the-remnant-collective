@@ -1,0 +1,22 @@
+---
+/**
+ * Shows /public/photos/<name>.(jpg|jpeg|png|webp) if it exists,
+ * otherwise a labeled placeholder. Drop a file in and it just works.
+ */
+import { existsSync } from 'node:fs';
+import { join } from 'node:path';
+import { photos } from '../data/site';
+
+interface Props { name: string; label?: string; class?: string; style?: string; warm?: boolean; eager?: boolean }
+const { name, label, class: cls = '', style, warm = false, eager = false } = Astro.props;
+const meta = photos[name] ?? { src: '', alt: label ?? '' };
+let src = meta.src;
+if (!src) {
+  for (const ext of ['jpg', 'jpeg', 'png', 'webp']) {
+    if (existsSync(join(process.cwd(), 'public', 'photos', `${name}.${ext}`))) { src = `/photos/${name}.${ext}`; break; }
+  }
+}
+---
+{src
+  ? <div class={`photo ${cls}`} style={style}><img src={src} alt={meta.alt} loading={eager ? 'eager' : 'lazy'} decoding="async" /></div>
+  : <div class={`photo empty ${warm ? 'warm' : ''} ${cls}`} style={style} role="img" aria-label={meta.alt}><span class="ph-label">◻ Photo · {label ?? meta.alt}</span></div>}

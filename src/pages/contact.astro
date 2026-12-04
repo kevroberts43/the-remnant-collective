@@ -1,0 +1,43 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageHero from '../components/PageHero.astro';
+import { site, links } from '../data/site';
+const topics = [['general', 'Just saying hi'], ['housefire', 'Housefires'], ['prayer', 'Prayer request'], ['speaking', 'Invite Stephanie to speak'], ['give', 'Giving or in-kind gifts'], ['partner', 'Vendors & sponsors']];
+---
+<Layout title="Contact" description="Get in touch with The Remnant Collective.">
+  <PageHero eyebrow="Contact">
+    <h1 class="h-display h-xl">We'd love to<br /><span class="script glow">hear from you.</span></h1>
+    <p class="lead">Questions, prayer requests, speaking invitations, or just a hello. Every message is read by a real person.</p>
+  </PageHero>
+  <section class="section">
+    <div class="wrap split top">
+      <div>
+        <h2 class="h-display h-md">Other ways to reach us</h2>
+        <ol class="numbered" style="margin-top:20px">
+          <li><div><b>Email</b><span><a class="link" href={`mailto:${site.email}`}>{site.email}</a></span></div></li>
+          <li><div><b>Instagram</b><span><a class="link" href={links.instagram} target="_blank" rel="noopener">@theremnantleader</a></span></div></li>
+          <li><div><b>Community</b><span>Members can message Stephanie directly inside <a class="link" href={links.skool} target="_blank" rel="noopener">Skool</a>.</span></div></li>
+        </ol>
+        <p class="quote" style="margin-top:36px;font-size:20px">“Bear ye one another's burdens, and so fulfil the law of Christ.”<br /><small style="font-family:var(--sans);font-style:normal;font-size:12px;letter-spacing:.2em;color:var(--rose);font-weight:700">GALATIANS 6:2</small></p>
+      </div>
+      <form class="form card" name="contact" method="POST" action="/thanks" data-netlify="true" netlify-honeypot="bot-field">
+        <input type="hidden" name="form-name" value="contact" />
+        <p hidden><label>Leave blank <input name="bot-field" /></label></p>
+        <div class="row2">
+          <div class="field"><label for="ct-name">Name</label><input id="ct-name" name="name" required autocomplete="name" /></div>
+          <div class="field"><label for="ct-email">Email</label><input id="ct-email" type="email" name="email" required autocomplete="email" /></div>
+        </div>
+        <div class="field"><label for="ct-topic">What's this about?</label>
+          <select id="ct-topic" name="topic">{topics.map(([v, l]) => <option value={v}>{l}</option>)}</select></div>
+        <div class="field"><label for="ct-msg">Message</label><textarea id="ct-msg" name="message" required></textarea></div>
+        <button class="btn btn-rose" type="submit">Send message</button>
+        <p class="form-note">Prayer requests are kept confidential and prayed over by our team.</p>
+      </form>
+    </div>
+  </section>
+</Layout>
+<script>
+  const t = new URLSearchParams(location.search).get('topic');
+  const sel = document.getElementById('ct-topic') as HTMLSelectElement | null;
+  if (t && sel && [...sel.options].some((o) => o.value === t)) sel.value = t;
+</script>

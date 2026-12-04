@@ -1,0 +1,51 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageHero from '../components/PageHero.astro';
+import { links } from '../data/site';
+const faqs = [
+  ['Is it really free?', 'Yes. Joining the Remnant community on Skool is free. Some deeper coaching and mentorship options are offered separately inside, and none of them are required.'],
+  ["What's Skool?", "Skool is a simple app (on the web, iPhone or Android) that combines a private community, courses and a calendar in one place. There are no ads, no algorithm and no doom-scrolling."],
+  ["I'm not a “leader.” Is this for me?", 'Yes. Leadership is not a title. If you lead in your home, your job, your church or your community, you are a leader, and this space is for you.'],
+  ['Do I have to be part of the in-person events?', "No. Many women only join online, and plenty of them live far from us. When you're ready to meet in person, we'd love to hug you at a Sip & Selah or a Housefire."],
+];
+---
+<Layout title="Community" description={`Join ${links.skoolMembers}+ women in The Remnant Collective's free online community on Skool — courses, community and coaching for Christian women.`}>
+  <PageHero eyebrow="The online Collective · Free on Skool">
+    <h1 class="h-display h-xl">More than a group.<br /><span class="script glow">A revival space.</span></h1>
+    <p class="lead">The Remnant community on Skool is our online home for discipleship, leadership and growth. Structured learning, real connection and live support all live in one place, without the noise of social media.</p>
+    <div class="btn-row"><a class="btn btn-rose" href={links.skool} target="_blank" rel="noopener">Join free on Skool <span class="arrow" aria-hidden="true">→</span></a></div>
+    <p style="margin-top:18px;color:var(--muted-d);font-size:14px">{links.skoolMembers}+ members · private group · free</p>
+  </PageHero>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="sechead"><h2 class="h-display">Healing <span class="script">→</span> alignment <span class="script">→</span> activation</h2><p>The community is built to walk with you through all three, at your own pace.</p></div>
+      <div class="grid-3">
+        <div class="card reveal"><span class="eyebrow">Stage one</span><h3 class="h-display h-md">Healing</h3><p class="muted" style="margin-top:10px">Teaching on identity and inner healing, rooted in faith. Lay down the lies, the survival mode and the old patterns.</p></div>
+        <div class="card reveal"><span class="eyebrow">Stage two</span><h3 class="h-display h-md">Alignment</h3><p class="muted" style="margin-top:10px">Discipleship, Bible study and leadership development. Get clear on who God created you to be and what He's asking of you.</p></div>
+        <div class="card reveal" style="background:var(--ink);color:#fff;border-color:var(--ink)"><span class="eyebrow" style="color:var(--blush)">Stage three</span><h3 class="h-display h-md">Activation</h3><p style="margin-top:10px;color:var(--muted-d)">Trainings on visibility, purpose and monetization. Build the thing, with integrity and without burning out.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section dark">
+    <div class="wrap split">
+      <div><span class="eyebrow">Courses + community + coaching</span><h2 class="h-display h-lg">Everything in<br /><span class="script glow">one place.</span></h2></div>
+      <ol class="numbered">
+        <li><div><b>Identity &amp; healing teachings</b><span>Rooted in Scripture, practical for real life</span></div></li>
+        <li><div><b>Leadership &amp; discipleship content</b><span>For leading at home, at work and in ministry</span></div></li>
+        <li><div><b>Visibility, purpose &amp; monetization trainings</b><span>Monetize the mission without compromising the call</span></div></li>
+        <li><div><b>Bible studies &amp; growth resources</b><span>Study together, not alone</span></div></li>
+        <li><div><b>A private, aligned community</b><span>Discussion, prayer and encouragement every day</span></div></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap narrow">
+      <h2 class="h-display" style="margin-bottom:30px">Good <span class="script">questions</span></h2>
+      <div class="faq">{faqs.map(([q, a]) => <details><summary>{q}</summary><p>{a}</p></details>)}</div>
+      <div class="btn-row" style="margin-top:40px"><a class="btn btn-rose" href={links.skool} target="_blank" rel="noopener">Join free on Skool <span class="arrow" aria-hidden="true">→</span></a></div>
+    </div>
+  </section>
+</Layout>

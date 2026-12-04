@@ -1,0 +1,78 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageHero from '../components/PageHero.astro';
+import Photo from '../components/Photo.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { links } from '../data/site';
+const pillars = [
+  { t: 'Faith in God', d: 'Faith is the foundation. We root purpose in His presence, not in performance: hearing, trusting and following where He leads.' },
+  { t: 'Healing', d: 'Transformation begins within. Healed women heal homes, churches, businesses and communities. We lead from wholeness, not wounds.' },
+  { t: 'Leadership', d: 'Leadership is not a title. It is how you show up at home, at work, in ministry and in your community, and it starts with a clear “why.”' },
+  { t: 'Building', d: 'True change is built, not borrowed. We help women build ministries, businesses and systems with integrity, so they last.' },
+  { t: 'Abundance', d: 'Abundance is not excess. It is alignment: spiritual, emotional and financial freedom held together in peace, not anxiety.' },
+];
+---
+<Layout title="About" description="The Remnant Collective is a faith-centered community for Christian women who are serious about growth — spiritually, personally and professionally.">
+  <PageHero eyebrow="About the Collective">
+    <h1 class="h-display h-xl">Built for women<br />who know <span class="script glow">they're called.</span></h1>
+    <p class="lead">The Remnant Collective is a faith-centered sisterhood for women who are serious about growing spiritually, personally and professionally.</p>
+  </PageHero>
+
+  <section class="section">
+    <div class="wrap split top">
+      <div class="reveal">
+        <span class="eyebrow">Why “the remnant”</span>
+        <h2 class="h-display">A remnant is what<br /><span class="script">God keeps.</span></h2>
+      </div>
+      <div class="prose reveal">
+        <p>All through Scripture, when everything else was scattered, God kept a remnant. They were a faithful few, preserved on purpose and sent out to rebuild.</p>
+        <p>We believe God is gathering women like that today. They love Jesus and carry real assignments, often quietly and often alone: the woman who senses her business is ministry, the one leading a household through a hard season, the one who has healed enough to know she is meant to help someone else heal.</p>
+        <p><strong>We gather to strengthen identity. We heal so we can lead. We build what God has entrusted to us.</strong> That is the whole idea. It is alignment, activation and stewardship, worked out together.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section dark">
+    <div class="wrap">
+      <div class="sechead">
+        <h2 class="h-display">What we <span class="script glow">stand on</span></h2>
+        <p>Five convictions shape every gathering, study and conversation in the Collective.</p>
+      </div>
+      <div class="pillar-list">
+        {pillars.map((p, i) => <div class="reveal"><i>0{i + 1}</i><b>{p.t}</b><p>{p.d}</p></div>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="founder">
+    <div class="wrap split founder-split">
+      <Photo name="stephanie" label="Stephanie Roberts" class="reveal steph" />
+      <div class="reveal">
+        <span class="script" style="font-size:40px">Meet our founder</span>
+        <h2 class="h-display" style="margin:4px 0 24px">Stephanie Roberts</h2>
+        <div class="prose">
+          <p>Stephanie Roberts is a Christian leader, speaker and coach, a wife and mother, and the founder of The Remnant Leadership Ministries. Her ministry grew out of her own season of surrender, when God stripped away the striving and taught her to lead from what He had healed instead of what she had survived.</p>
+          <p>Since then she has given her life to helping others <strong>heal, align and lead boldly in God's design</strong>. She teaches on identity alignment, inner healing and purpose-driven leadership, and she believes healing is not a side topic in leadership. It is the foundation.</p>
+          <p>She started The Remnant Collective because she kept meeting women who were gifted, anointed and called to more, and who were trying to walk it out alone. The Collective is the room she wished she'd had: women praying for each other by name, sharpening each other and sending each other out to build.</p>
+          <p>Stephanie hosts <em>The Leader's Inner Revival</em> podcast and leads the Remnant community on Skool, where more than {links.skoolMembers} leaders are moving from healing to alignment to activation.</p>
+        </div>
+        <div class="btn-row" style="margin-top:28px">
+          <a class="btn btn-ink" href={links.book} target="_blank" rel="noopener">Get her book ↗</a>
+          <a class="btn btn-ghost" href={links.podcastSpotify} target="_blank" rel="noopener">Listen to the podcast ↗</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="verse cream"><div class="wrap">
+    <q>“They that be of thee shall build the old waste places: thou shalt raise up the foundations of many generations.”</q>
+    <cite>Isaiah 58:12</cite>
+  </div></div>
+
+  <CtaBand />
+</Layout>
+<style>
+  .founder-split { grid-template-columns: .8fr 1.2fr; align-items: start; }
+  .founder-split :global(.steph) { aspect-ratio: 4/5; border-radius: 240px 240px 8px 8px; position: sticky; top: 110px; }
+  @media (max-width: 820px) { .founder-split { grid-template-columns: 1fr; } .founder-split :global(.steph) { position: relative; top: 0; aspect-ratio: 1; } }
+</style>

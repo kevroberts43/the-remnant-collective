@@ -1,0 +1,14 @@
+---
+interface Props { eyebrow?: string; logo?: string; logoAlt?: string; crumbs?: { href: string; label: string }[] }
+const { eyebrow, logo, logoAlt = '', crumbs } = Astro.props;
+---
+<section class={`page-hero ${logo ? 'has-logo' : ''}`}>
+  <div class="wrap">
+    <div>
+      {crumbs && <nav class="crumbs" aria-label="Breadcrumb">{crumbs.map((c) => <><a href={c.href}>{c.label}</a> / </>)}</nav>}
+      {eyebrow && <span class="eyebrow">{eyebrow}</span>}
+      <slot />
+    </div>
+    {logo && <div class="logo-card"><img src={logo} alt={logoAlt} width="600" height="380" /></div>}
+  </div>
+</section>

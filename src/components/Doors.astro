@@ -1,0 +1,28 @@
+---
+import { upcoming } from '../data/site';
+const next = (s: any) => {
+  const e = upcoming(undefined, s).find((x) => x.date);
+  return e ? 'Next: ' + new Date(e.date + 'T12:00:00').toLocaleString('en-US', { month: 'short', day: 'numeric' }) : null;
+};
+const doors = [
+  { href: '/gatherings/sip-and-selah', logo: '/logos/sip-and-selah.jpg', alt: 'Sip & Selah', tag: 'Networking · Marketplace ministry', title: 'Sip & Selah',
+    text: 'Coffee, worship and a holy pause for women carrying ministry into business, boardrooms and brand-new ventures.', meta: next('Sip & Selah') ?? 'Seasonal', cta: 'Reserve a seat' },
+  { href: '/gatherings/housefires', logo: '/logos/housefires.jpg', alt: 'Housefires', tag: 'In-home gatherings', badge: 'Just birthed', title: 'Housefires',
+    text: "Bible studies, prayer nights, paint nights, pajama parties, game nights — faith and fellowship around somebody's kitchen table.", meta: 'Coming soon', cta: 'Host one' },
+  { href: '/gatherings/called-to-build', logo: '/logos/called-to-build.jpg', alt: 'Called to Build Summer Series', tag: 'Summer series · Vision to launch', title: 'Called to Build',
+    text: 'A summer series for the woman holding a God-sized idea — a ministry, a business, a book — and ready to build it.', meta: next('Called to Build') ?? 'Summer', cta: 'Learn more' },
+];
+---
+<div class="grid-3">
+  {doors.map((d) => (
+    <a class="door reveal" href={d.href}>
+      <div class="logo"><img src={d.logo} alt={d.alt} loading="lazy" width="500" height="300" /></div>
+      <div class="body">
+        <span class="tag">{d.tag}{d.badge && <span class="badge">{d.badge}</span>}</span>
+        <h3 class="h-display h-sm">{d.title}</h3>
+        <p>{d.text}</p>
+        <div class="meta"><span>{d.meta}</span><span class="link">{d.cta} <span class="arrow" aria-hidden="true">→</span></span></div>
+      </div>
+    </a>
+  ))}
+</div>

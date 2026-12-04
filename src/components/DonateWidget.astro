@@ -1,0 +1,51 @@
+---
+import { giving } from '../data/site';
+---
+<div class="donate" data-donate data-url={giving.campaignUrl}>
+  <div class="toggle" role="group" aria-label="Gift frequency">
+    <button type="button" aria-pressed="true" data-freq="monthly">Give monthly</button>
+    <button type="button" aria-pressed="false" data-freq="once">One time</button>
+  </div>
+  <div class="amts" role="group" aria-label="Gift amount">
+    {giving.amounts.map((a) => <button type="button" data-amt={a} aria-pressed={a === giving.defaultAmount ? 'true' : 'false'}>${a}</button>)}
+  </div>
+  <div class="other">
+    <span aria-hidden="true">$</span>
+    <label class="sr-only" for="other-amt">Other amount</label>
+    <input id="other-amt" type="number" inputmode="numeric" min="1" placeholder="Other amount" data-other />
+  </div>
+  <a class="btn btn-rose" href={`${giving.campaignUrl}?amount=${giving.defaultAmount}&frequency=monthly`} target="_blank" rel="noopener" data-give>
+    <span data-give-label>Give ${giving.defaultAmount} monthly</span> <span class="arrow" aria-hidden="true">→</span>
+  </a>
+  <p class="fine">Secure checkout through {giving.provider} · Tax-deductible receipt by email<br />Cancel a monthly gift anytime.</p>
+</div>
+<script>
+  document.querySelectorAll<HTMLElement>('[data-donate]').forEach((root) => {
+    const url = root.dataset.url!;
+    let freq = 'monthly';
+    let amt = Number(root.querySelector<HTMLButtonElement>('[data-amt][aria-pressed="true"]')?.dataset.amt ?? 50);
+    const btn = root.querySelector<HTMLAnchorElement>('[data-give]')!;
+    const label = root.querySelector<HTMLElement>('[data-give-label]')!;
+    const other = root.querySelector<HTMLInputElement>('[data-other]')!;
+    const render = () => {
+      const ok = amt > 0;
+      label.textContent = ok ? `Give $${amt.toLocaleString()} ${freq === 'monthly' ? 'monthly' : 'today'}` : 'Choose an amount';
+      btn.href = ok ? `${url}?amount=${amt}&frequency=${freq}` : url;
+    };
+    root.querySelectorAll<HTMLButtonElement>('[data-freq]').forEach((b) => b.addEventListener('click', () => {
+      freq = b.dataset.freq!;
+      root.querySelectorAll('[data-freq]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      render();
+    }));
+    root.querySelectorAll<HTMLButtonElement>('[data-amt]').forEach((b) => b.addEventListener('click', () => {
+      amt = Number(b.dataset.amt); other.value = '';
+      root.querySelectorAll('[data-amt]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      render();
+    }));
+    other.addEventListener('input', () => {
+      amt = Math.round(Number(other.value) || 0);
+      root.querySelectorAll('[data-amt]').forEach((x) => x.setAttribute('aria-pressed', 'false'));
+      render();
+    });
+  });
+</script>

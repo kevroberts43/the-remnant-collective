@@ -1,0 +1,47 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageHero from '../components/PageHero.astro';
+import { site } from '../data/site';
+const kinds = ['Bible study', 'Prayer night', 'Paint night', 'Pajama party', 'Holiday celebration', 'Game night', 'Something else'];
+---
+<Layout title="Host a Housefire" description="Open your home and host a Housefire — an intimate in-home gathering of The Remnant Collective.">
+  <PageHero eyebrow="Housefires · Now inviting hosts" logo="/logos/housefires.jpg" logoAlt="Housefires">
+    <h1 class="h-display h-xl">Light a fire<br />in <span class="script glow">your home.</span></h1>
+    <p class="lead">You don't need a big house, a perfect couch or a theology degree. You need an open door and a heart for women. We'll help with everything else.</p>
+  </PageHero>
+
+  <section class="section">
+    <div class="wrap split top">
+      <div class="reveal">
+        <span class="eyebrow">What hosting looks like</span>
+        <h2 class="h-display">Simple, small,<br /><span class="script">and supported.</span></h2>
+        <ol class="numbered" style="margin-top:26px">
+          <li><div><b>You pick the night and the vibe</b><span>Bible study, paint night, game night: whatever fits you and your home.</span></div></li>
+          <li><div><b>You keep it small</b><span>Most Housefires are 6–15 women. Small rooms are where real friendship happens.</span></div></li>
+          <li><div><b>We equip you</b><span>A host guide, discussion prompts, help spreading the word, and a team praying for your night.</span></div></li>
+          <li><div><b>You're never alone</b><span>Hosts are connected to each other and to Stephanie for encouragement and ideas.</span></div></li>
+        </ol>
+        <p class="muted" style="margin-top:24px">Prefer email? Write to <a class="link" href={`mailto:${site.email}?subject=Hosting%20a%20Housefire`}>{site.email}</a></p>
+      </div>
+      <form class="form card reveal" name="host-housefire" method="POST" action="/thanks" data-netlify="true" netlify-honeypot="bot-field">
+        <input type="hidden" name="form-name" value="host-housefire" />
+        <p hidden><label>Leave blank <input name="bot-field" /></label></p>
+        <h2 class="h-display h-sm">I'm interested in hosting</h2>
+        <div class="row2">
+          <div class="field"><label for="h-name">Name</label><input id="h-name" name="name" required autocomplete="name" /></div>
+          <div class="field"><label for="h-phone">Phone</label><input id="h-phone" name="phone" type="tel" autocomplete="tel" /></div>
+        </div>
+        <div class="field"><label for="h-email">Email</label><input id="h-email" type="email" name="email" required autocomplete="email" /></div>
+        <div class="field"><label for="h-city">City / area</label><input id="h-city" name="city" required autocomplete="address-level2" /></div>
+        <fieldset class="checks"><legend>What would you love to host?</legend>
+          {kinds.map((k) => <label><input type="checkbox" name="kind" value={k} />{k}</label>)}
+        </fieldset>
+        <div class="field"><label for="h-when">How often could you host?</label>
+          <select id="h-when" name="frequency"><option>Just once to try it</option><option>Monthly</option><option>Every few months</option><option>Not sure yet</option></select></div>
+        <div class="field"><label for="h-note">Anything else? (optional)</label><textarea id="h-note" name="note" placeholder="Tell us about you, your home or your idea."></textarea></div>
+        <button class="btn btn-rose" type="submit">Send — I'm in <span class="arrow" aria-hidden="true">→</span></button>
+        <p class="form-note">Stephanie or someone from the team will reach out within a week.</p>
+      </form>
+    </div>
+  </section>
+</Layout>

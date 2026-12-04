@@ -1,0 +1,16 @@
+---
+import { links } from '../data/site';
+interface Props { title?: string; text?: string }
+const { title = 'Your seat is saved.', text = 'Start online today. It is free, and there are sisters inside already praying for the women who are on their way in.' } = Astro.props;
+---
+<section class="section dark cta-band">
+  <div class="wrap narrow">
+    <span class="script glow" style="font-size:clamp(34px,4vw,46px)">Come as you are</span>
+    <h2 class="h-display h-lg" style="margin-top:6px">{title}</h2>
+    <p class="lead">{text}</p>
+    <div class="btn-row">
+      <a class="btn btn-rose" href={links.skool} target="_blank" rel="noopener">Join free on Skool <span class="arrow" aria-hidden="true">→</span></a>
+      <a class="btn btn-ghost" href="/gatherings">See gatherings</a>
+    </div>
+  </div>
+</section>
