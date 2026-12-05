@@ -58,10 +58,11 @@ export const photos: Record<string, { src: string; alt: string }> = {
   heroSmall: { src: '', alt: 'Coffee and conversation at Sip & Selah' },
   stephanie: { src: '', alt: 'Stephanie Roberts, founder of The Remnant Collective' },
   kimberly: { src: '', alt: 'Kimberly Rodriguez, founder of RAID' },
-  sipSelah1: { src: '', alt: 'Women in worship at Sip & Selah' },
+  sipSelah1: { src: '', alt: 'Stephanie Roberts teaching at Sip & Selah' },
   sipSelah2: { src: '', alt: 'Networking at Sip & Selah' },
-  housefire1: { src: '', alt: 'Women gathered in a living room for a Housefire' },
-  calledToBuild1: { src: '', alt: 'A Called to Build workshop session' },
+  // Placeholder until real Housefire photos exist: the Bonfire flyer.
+  housefire1: { src: '', alt: 'Flyer: The Remnant Collective presents Housefires Bonfire, January 1, 2027 at 5:30 PM, 10832 Curley Rd, San Antonio. Register on Eventbrite.' },
+  calledToBuild1: { src: '', alt: 'Kimberly Rodriguez sharing her story at Sip & Selah' },
   gathering1: { src: '', alt: 'A Remnant Collective gathering' },
   gathering2: { src: '', alt: 'Sisters laughing together' },
   gathering3: { src: '', alt: 'Hands raised in worship' },
@@ -91,12 +92,13 @@ export const events: EventItem[] = [
     cta: { label: 'Reserve a seat', href: links.eventbrite },
   },
   {
-    date: '2027-02-05',
+    // REAL EVENT (from the Housefires flyer). Swap href for the event's Eventbrite page.
+    date: '2027-01-01',
     series: 'Housefire',
-    title: "Galentine's Prayer & Paint Night",
-    time: 'Friday · 7:00 PM',
-    place: "Hosted in a sister's home",
-    cta: { label: 'Request an invite', href: '/contact?topic=housefire' },
+    title: 'Housefires Bonfire',
+    time: 'Friday · 5:30 PM',
+    place: '10832 Curley Rd, San Antonio',
+    cta: { label: 'Register', href: links.eventbrite },
   },
   {
     date: '',
